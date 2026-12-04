@@ -1,0 +1,32 @@
+# Cloud Misconfiguration Scanner
+
+> A zero-dependency Python scanner that checks public exposure and dangerous configuration across AWS, Microsoft Azure, Google Cloud and Oracle Cloud (OCI): public buckets and containers, public policies, and world-open firewall rules.
+
+## What it does
+
+Most cloud breaches are not zero-days. They are a bucket made public, a firewall rule opened to the world during debugging and never closed, or a policy with a wildcard in it. This tool looks for exactly those mistakes from two directions: anonymous public exposure checks that ask each cloud what any internet user could read, and offline analysis of exported configuration JSON, where no credentials leave your machine.
+
+## Key features
+
+- Public exposure checks with no credentials: AWS S3 (anonymous listing, public ACL grants, website hosting, bucket policy analysis), Azure Blob (anonymous container listing and read test), GCP Storage (anonymous listing and public IAM bindings), OCI Object Storage (anonymous listing)
+- A listing that exposes files plus a successful anonymous read is reported as critical, with the filename as evidence
+- Offline configuration analysis: AWS IAM and bucket policies (public principals, wildcard actions and resources), AWS security groups, Azure NSGs, GCP firewall rules and OCI security lists (world-open ingress on SSH, RDP, databases and other sensitive ports)
+- Severity-rated findings, zero dependencies
+
+## Who it is for
+
+Cloud security engineers, penetration testers and DevSecOps teams auditing AWS, Azure, GCP or OCI exposure during assessments.
+
+## Tech stack
+
+Python 3, standard library only. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/cloud-misconfiguration-scanner
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
